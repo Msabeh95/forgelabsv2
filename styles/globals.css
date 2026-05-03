@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fafafa;
+  color: #0d0d0f;
+  font-family: var(--font-outfit);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #eef1ff;
+  color: #5b7bff;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.marquee-container {
+  overflow: hidden;
+  display: flex;
+}
+
+.group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Safari: prefixed sticky value before unprefixed (same property, cascade-safe). */
+@layer utilities {
+  @media (min-width: 1024px) {
+    .services-lg-sticky {
+      position: -webkit-sticky;
+      position: sticky;
+    }
+  }
+}
